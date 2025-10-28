@@ -4,6 +4,45 @@ This project demonstrates how to deploy and expose a scalable nginx web
 application using Kubernetes Deployments and Services with multiple YAML
 files.
 
+deployment-scale.yaml       ----> yaml file for kuberetes server
+
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: nginx-deployment
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  replicas: 4
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.16.1
+        ports:
+        - containerPort: 80
+
+
+service.yaml                 ---->  SERVICE.yaml file for exposing port 
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: NodePort
+
+
+
 
 Project Structure
 
