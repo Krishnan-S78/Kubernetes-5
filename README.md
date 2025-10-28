@@ -1,17 +1,19 @@
-# []{#anchor}Kubernetes Nginx Deployment Example
+Kubernetes Nginx Deployment Example
 
 This project demonstrates how to deploy and expose a scalable nginx web
 application using Kubernetes Deployments and Services with multiple YAML
 files.
 
-## []{#anchor}Project Structure
+
+Project Structure
 
 -   *deployment.yaml* -- Defines the base nginx Deployment configuration
 -   *deployment-scale.yaml* -- Defines a scalable nginx Deployment with
     multiple replicas
 -   *service.yaml* -- Exposes the nginx app via a Kubernetes Service
 
-## []{#anchor}Setup Instructions
+
+Setup Instructions
 
 1.  Clone this repository:
 
